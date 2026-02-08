@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickServe - Emergency Local Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d00000;
+            --secondary: #1d3557;
+            --accent: #457b9d;
+            --light: #f1faee;
+            --gray: #8d99ae;
+            --dark: #2b2d42;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a.active {
+            color: var(--primary);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .emergency-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .emergency-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-bg-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 50px;
+        }
+
+        /* Services Section */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(230, 57, 70, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .service-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Trust & Safety */
+        .trust-section {
+            background-color: var(--light);
+            padding: 60px 20px;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .trust-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Page Content */
+        .page-content {
+            min-height: 60vh;
+            padding: 60px 20px;
+        }
+
+        .page-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Services Page */
+        .service-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-category {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .service-category-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-category-body {
+            padding: 25px;
+        }
+
+        .provider-list {
+            margin-top: 20px;
+        }
+
+        .provider-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .provider-item:last-child {
+            border-bottom: none;
+        }
+
+        .provider-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .provider-rating {
+            color: var(--warning);
+        }
+
+        .provider-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .call-btn {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        /* Provider Profile */
+        .profile-header {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .profile-info h1 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .profile-tag {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Emergency Page */
+        .emergency-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .emergency-icon {
+            font-size: 80px;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .emergency-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .emergency-call-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+            font-weight: 700;
+        }
+
+        .emergency-call-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .emergency-form {
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        /* About & Contact Pages */
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .mission-card, .vision-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-method {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-method i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: none;
+        }
+        
+        .page-navigation.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo" data-page="home">
+                <div class="logo-icon">QS</div>
+                <div class="logo-text">Quick<span>Serve</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    
+                    <li><a href="#home" class="active" data-page="home">Home</a></li>
+                    <li><a href="#services" data-page="services">Services</a></li>
+                    <li><a href="#provider" data-page="provider">Provider Profile</a></li>
+                    <li><a href="#emergency" data-page="emergency">Emergency</a></li>
+                    <li><a href="#about" data-page="about">About Us</a></li>
+                    <li><a href="#contact" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <button class="emergency-btn" data-page="emergency">
+                <i class="fas fa-phone-alt"></i> Emergency Call
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg-icons">
+                <i class="fas fa-wrench"></i>
+                <i class="fas fa-bolt"></i>
+                <i class="fas fa-car"></i>
+                <i class="fas fa-tools"></i>
+                <i class="fas fa-fire-extinguisher"></i>
+                <i class="fas fa-shower"></i>
+            </div>
+            <div class="hero-content">
+                <h1>Emergency Services Near You</h1>
+                <p>Connect instantly with verified local service providers - plumbers, electricians, drivers, AC mechanics and more. Available 24x7 for your emergencies.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" data-page="services">
+                        <i class="fas fa-search"></i> Find Services
+                    </button>
+                    <button class="btn btn-secondary emergency-call-btn" data-page="emergency">
+                        <i class="fas fa-phone-alt"></i> Call Now: 1800-QUICK-SERVE
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Services -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Popular Services</h2>
+                    <p>Get instant access to verified professionals for all your emergency needs</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card" data-service="plumber">
+                        <div class="service-icon">
+                            <i class="fas fa-faucet"></i>
+                        </div>
+                        <h3>Plumber</h3>
+                        <p>Emergency pipe leaks, clogged drains, toilet repairs and more</p>
+                        <button class="service-btn" data-service="plumber">Book Now</button>
+                    </div>
+                    
+                    <div class="service-card" data-service="electrician">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Electrician</h3>
+                        <p>Power outages, wiring issues, fuse problems, electrical repairs</p>
+                        <button class="service-btn" data-service="electrician">Book Now</button>
+                    </div>
+                    
+                    <div class="service-card" data-service="driver">
+                        <div class="service-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>Driver</h3>
+                        <p>Emergency rides, designated drivers, long distance trips</p>
+                        <button class="service-btn" data-service="driver">Book Now</button>
+                    </div>
+                    
+                    <div class="service-card" data-service="ac-mechanic">
+                        <div class="service-icon">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <h3>AC Repair</h3>
+                        <p>AC not cooling, gas refill, emergency repairs, maintenance</p>
+                        <button class="service-btn" data-service="ac-mechanic">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust & Safety -->
+        <section class="trust-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Trust QuickServe</h2>
+                    <p>Your safety and satisfaction is our top priority</p>
+                </div>
+                
+                <div class="trust-grid">
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Verified Providers</h3>
+                        <p>All service providers are background checked and verified</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24/7 Availability</h3>
+                        <p>Emergency services available round the clock</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h3>Fair Pricing</h3>
+                        <p>Transparent pricing with no hidden charges</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Customer Ratings</h3>
+                        <p>Real reviews and ratings from satisfied customers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services-page" class="page-content">
+        <div class="page-header">
+            <h1>Our Services</h1>
+            <p>Browse all emergency service categories</p>
+        </div>
+        
+        <div class="container section">
+            <div class="service-categories">
+                <div class="service-category">
+                    <div class="service-category-header">
+                        <i class="fas fa-faucet" style="font-size: 24px;"></i>
+                        <h2>Plumbing Services</h2>
+                    </div>
+                    <div class="service-category-body">
+                        <p>Emergency plumbing services for leaks, clogs, installations and repairs.</p>
+                        
+                        <div class="provider-list">
+                            <div class="provider-item">
+                                <div class="provider-info">
+                                    <h4>Rajesh Kumar</h4>
+                                    <div class="provider-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        4.5 (128 reviews)
+                                    </div>
+                                    <p><i class="fas fa-map-marker-alt"></i> Covers South Delhi</p>
+                                </div>
+                                <div class="provider-actions">
+                                    <button class="action-btn call-btn">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="action-btn whatsapp-btn">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="provider-item">
+                                <div class="provider-info">
+                                    <h4>Sanjay Plumbing Works</h4>
+                                    <div class="provider-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        4.0 (89 reviews)
+                                    </div>
+                                    <p><i class="fas fa-map-marker-alt"></i> Covers All Delhi</p>
+                                </div>
+                                <div class="provider-actions">
+                                    <button class="action-btn call-btn">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="action-btn whatsapp-btn">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="service-btn" style="width: 100%; margin-top: 20px;">View All Plumbers</button>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <div class="service-category-header">
+                        <i class="fas fa-bolt" style="font-size: 24px;"></i>
+                        <h2>Electrical Services</h2>
+                    </div>
+                    <div class="service-category-body">
+                        <p>24/7 emergency electrical repairs, wiring, installations and more.</p>
+                        
+                        <div class="provider-list">
+                            <div class="provider-item">
+                                <div class="provider-info">
+                                    <h4>Electric Solutions Inc.</h4>
+                                    <div class="provider-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        5.0 (204 reviews)
+                                    </div>
+                                    <p><i class="fas fa-map-marker-alt"></i> Covers Gurgaon & Delhi</p>
+                                </div>
+                                <div class="provider-actions">
+                                    <button class="action-btn call-btn">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="action-btn whatsapp-btn">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="service-btn" style="width: 100%; margin-top: 20px;">View All Electricians</button>
+                    </div>
+                </div>
+                
+                <!-- More service categories would go here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Provider Profile Page -->
+    <section id="provider-page" class="page-content">
+        <div class="page-header">
+            <h1>Service Provider Profile</h1>
+            <p>Connect directly with verified professionals</p>
+        </div>
+        
+        <div class="container section">
+            <div class="profile-header">
+                <div class="profile-avatar">WM</div>
+                <div class="profile-info">
+                    <h1>War Muzamil</h1>
+                    <span class="profile-tag">Verified Professional</span>
+                    <h3><i class="fas fa-wrench"></i> Senior Plumber & Pipe Specialist</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Serving:Handwara,Kupwara more</p>
+                    <div class="provider-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.7 (328 reviews)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-card">
+                    <h3><i class="fas fa-check-circle"></i> Availability</h3>
+                    <p><strong>Status:</strong> <span style="color: var(--success); font-weight: 600;">Available Now</span></p>
+                    <p><strong>Response Time:</strong> Within 15-30 minutes</p>
+                    <p><strong>Working Hours:</strong> 24/7 Emergency Service</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-cogs"></i> Services Offered</h3>
+                    <ul>
+                        <li>Emergency Pipe Leak Repair</li>
+                        <li>Clogged Drain Cleaning</li>
+                        <li>Toilet & Bathroom Fittings</li>
+                        <li>Water Heater Installation</li>
+                        <li>Full Plumbing Solutions</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-phone-alt"></i> Contact Now</h3>
+                    <p>Direct contact with service provider</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-phone"></i> Call Now
+                        </button>
+                        <button class="btn" style="flex: 1; background-color: #25D366; color: white;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Page -->
+    <section id="emergency-page" class="page-content">
+        <div class="page-header">
+            <h1>Emergency Help</h1>
+            <p>24x7 emergency assistance available</p>
+        </div>
+        
+        <div class="container section">
+            <div class="emergency-section">
+                <div class="emergency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <h2>Emergency Assistance Available 24x7</h2>
+                <p>If you're facing an urgent situation that requires immediate attention, use the emergency call button below to connect directly with our emergency response team.</p>
+                
+                <button class="emergency-call-btn">
+                    <i class="fas fa-phone-alt"></i> EMERGENCY CALL:9682645127 QUICK-SERVE
+                </button>
+                
+                <p>Or fill out the quick request form below and we'll connect you with a service provider within minutes.</p>
+                
+                <div class="emergency-form">
+                    <h3 style="text-align: center; margin-bottom: 30px;">Quick Emergency Request</h3>
+                    
+                    <div class="form-group">
+                        <label for="emergency-service">Service Needed *</label>
+                        <select id="emergency-service" class="form-control">
+                            <option value="">Select Emergency Service</option>
+                            <option value="plumber">Plumbing Emergency</option>
+                            <option value="electrician">Electrical Emergency</option>
+                            <option value="driver">Driver Emergency</option>
+                            <option value="ac">AC Repair Emergency</option>
+                            <option value="other">Other Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-location">Your Location *</label>
+                        <input type="text" id="emergency-location" class="form-control" placeholder="Enter your full address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-details">Emergency Details *</label>
+                        <textarea id="emergency-details" class="form-control" rows="4" placeholder="Describe your emergency situation"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-phone">Your Phone Number *</label>
+                        <input type="tel" id="emergency-phone" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane"></i> Send Emergency Request
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Page -->
+    <section id="about-page" class="page-content">
+        <div class="page-header">
+            <h1>About QuickServe</h1>
+            <p>Connecting you with emergency services when you need them most</p>
+        </div>
+        
+        <div class="container section">
+            <div class="about-content">
+                <h2>Our Mission</h2>
+                <p>QuickServe was founded with a simple mission: to provide instant access to reliable local emergency services. In urgent situations, every minute counts, and finding a trustworthy service provider can be stressful and time-consuming.</p>
+                
+                <p>We bridge the gap between people facing emergencies and verified, skilled professionals who can help immediately.</p>
+                
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p>To become India's most trusted emergency services platform by connecting users with verified professionals within minutes of their request.</p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                        <p>To create a nationwide network of emergency service providers that ensures help is always just a click away, no matter where you are or what time it is.</p>
+                    </div>
+                </div>
+                
+                <h2>Why Choose QuickServe</h2>
+                <div class="trust-grid" style="margin-top: 30px;">
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Verified Providers</h3>
+                        <p>Every service provider on our platform undergoes strict verification and background checks.</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Rapid Response</h3>
+                        <p>Average response time of under 15 minutes for emergency requests.</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Safe & Secure</h3>
+                        <p>Your safety is our priority. All interactions are monitored for quality assurance.</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h3>Fair Pricing</h3>
+                        <p>Transparent, competitive pricing with no hidden charges or surprises.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Page -->
+    <section id="contact-page" class="page-content">
+        <div class="page-header">
+            <h1>Contact Us</h1>
+            <p>Get in touch with our support team</p>
+        </div>
+        
+        <div class="container section">
+            <div class="contact-content">
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Phone Support</h3>
+                        <p>General Inquiries: 9682645127</p>
+                        <p>Emergency: 9682645127-QUICK-SERVE</p>
+                        <p>Available 24/7</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Support</h3>
+                        <p>Customer Support: support@quickserve.com</p>
+                        <p>Business Inquiries: business@quickserve.com</p>
+                        <p>Provider Onboarding: partners@quickserve.com</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Office Address</h3>
+                        <p>QuickServe Technologies Pvt. Ltd.</p>
+                        <p> Qalamabad Handwara</p>
+                        <p> 193302 </p>
+                    </div>
+                </div>
+                
+                <div class="emergency-form" style="margin-top: 50px;">
+                    <h3 style="text-align: center; margin-bottom: 30px;">Send us a Message</h3>
+                    
+                    <div class="form-group">
+                        <label for="contact-name">Your Name *</label>
+                        <input type="text" id="contact-name" class="form-control" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-email">Your Email *</label>
+                        <input type="email" id="contact-email" class="form-control" placeholder="Enter your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-subject">Subject *</label>
+                        <input type="text" id="contact-subject" class="form-control" placeholder="Enter subject">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-message">Your Message *</label>
+                        <textarea id="contact-message" class="form-control" rows="5" placeholder="Enter your message"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>QuickServe</h3>
+                    <p>Emergency local services platform connecting you with verified professionals when you need them most.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-page="home">Home</a></li>
+                        <li><a href="#services" data-page="services">Services</a></li>
+                        <li><a href="#emergency" data-page="emergency">Emergency Help</a></li>
+                        <li><a href="#about" data-page="about">About Us</a></li>
+                        <li><a href="#contact" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#" data-service="plumber">Plumbing</a></li>
+                        <li><a href="#" data-service="electrician">Electrical</a></li>
+                        <li><a href="#" data-service="driver">Driver Services</a></li>
+                        <li><a href="#" data-service="ac-mechanic">AC Repair</a></li>
+                        <li><a href="#" data-service="other">Other Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Business</h3>
+                    <ul>
+                        <li><a href="#">Become a Provider</a></li>
+                        <li><a href="#">Business Solutions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 QuickServe Technologies Pvt. Ltd. All rights reserved.</p>
+                <p>Emergency Helpline: 1800-QUICK-SERVE (1800-784-255-7378)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation System
+        document.addEventListener('DOMContentLoaded', function() {
+            const pages = {
+                'home': document.getElementById('home-page'),
+                'services': document.getElementById('services-page'),
+                'provider': document.getElementById('provider-page'),
+                'emergency': document.getElementById('emergency-page'),
+                'about': document.getElementById('about-page'),
+                'contact': document.getElementById('contact-page')
+            };
+            
+            const navLinks = document.querySelectorAll('a[data-page], button[data-page]');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                Object.values(pages).forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                if (pages[pageId]) {
+                    pages[pageId].classList.add('active');
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                mainNav.classList.remove('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            // Set up navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update URL hash
+                    window.location.hash = pageId;
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Check URL hash on page load
+            const hash = window.location.hash.substring(1);
+            if (hash && pages[hash]) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+            
+            // Service booking buttons
+            document.querySelectorAll('.service-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const service = this.getAttribute('data-service');
+                    alert(`Booking request for ${service} service has been sent. A provider will contact you shortly.`);
+                    showPage('services');
+                });
+            });
+            
+            // Call and WhatsApp buttons
+            document.querySelectorAll('.call-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Connecting to service provider...');
+                });
+            });
+            
+            document.querySelectorAll('.whatsapp-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Opening WhatsApp to contact service provider...');
+                });
+            });
+            
+            // Form submissions
+            document.querySelectorAll('.btn-primary').forEach(button => {
+                if (button.closest('.emergency-form') || button.closest('.contact-form')) {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Your request has been submitted successfully. Our team will contact you shortly.');
+                        this.closest('form').reset();
+                    });
+                }
+            });
+            
+            // Emergency call button
+            document.querySelector('.emergency-call-btn').addEventListener('click', function() {
+                alert('Calling emergency helpline: 1800-QUICK-SERVE');
+            });
+        });
+    </script>
+</body>
+</html>
